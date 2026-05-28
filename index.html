@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning SMA 1 CIPTA MULYA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .task-status-done {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .task-status-pending {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .file-upload {
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background-color: #f3f4f6;
+            border-color: #764ba2;
+        }
+
+        .input-field {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .announcement-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            card-shadow;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 28px;
+            background-color: #ccc;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background-color: #667eea;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 50%;
+            transition: left 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen pb-24 bg-gradient-to-br from-slate-100 to-slate-200">
+        <!-- BERANDA PAGE -->
+        <div id="beranda" class="page-content active">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 pt-8">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-3xl font-bold mb-2">SMA 1 CIPTA MULYA</h1>
+                    <p class="text-blue-100">Platform E-Learning Modern</p>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="max-w-4xl mx-auto p-4">
+                <!-- Welcome Card -->
+                <div class="bg-white rounded-20 card-shadow p-8 mb-6 mt-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 text-white flex items-center justify-center text-2xl font-bold mr-4">
+                            AN
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Ahmad Nur Fauzi</h2>
+                            <p class="text-gray-600">Kelas XII-A (IPA 1)</p>
+                        </div>
+                    </div>
+                    <div class="border-t pt-4">
+                        <p class="text-gray-700"><span class="font-semibold">Nomor Induk:</span> 2024001</p>
+                        <p class="text-gray-700"><span class="font-semibold">Tahun Ajaran:</span> 2024/2025</p>
+                        <p class="text-gray-700"><span class="font-semibold">Wali Kelas:</span> Ibu Siti Nurhaliza</p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white rounded-15 card-shadow p-4 text-center">
+                        <div class="text-2xl font-bold text-blue-600">8</div>
+                        <p class="text-gray-600 text-sm">Materi Baru</p>
+                    </div>
+                    <div class="bg-white rounded-15 card-shadow p-4 text-center">
+                        <div class="text-2xl font-bold text-orange-600">5</div>
+                        <p class="text-gray-600 text-sm">Tugas Pending</p>
+                    </div>
+                    <div class="bg-white rounded-15 card-shadow p-4 text-center">
+                        <div class="text-2xl font-bold text-green-600">92%</div>
+                        <p class="text-gray-600 text-sm">Nilai Rata-rata</p>
+                    </div>
+                </div>
+
+                <!-- Pengumuman Section -->
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-bullhorn text-blue-600 mr-2"></i>
+                        Pengumuman Sekolah
+                    </h3>
+
+                    <div class="announcement-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-lg">Perubahan Jadwal Ujian</h4>
+                            <span class="text-sm opacity-90">Hari ini</span>
+                        </div>
+                        <p class="text-blue-100">Ujian Tengah Semester untuk Kelas XII dipindahkan ke tanggal 15 Mei 2024. Silakan persiapkan diri dengan baik.</p>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-lg">Libur Panjang</h4>
+                            <span class="text-sm opacity-90">2 hari lalu</span>
+                        </div>
+                        <p class="text-blue-100">Libur Hari Raya Idul Fitri ditetapkan pada tanggal 10-20 April 2024. Selamat menjalankan ibadah puasa.</p>
+                    </div>
+
+                    <div class="announcement-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-lg">Pengumpulan Tugas Akhir</h4>
+                            <span class="text-sm opacity-90">3 hari lalu</span>
+                        </div>
+                        <p class="text-blue-100">Pengumpulan tugas akhir semester harus dilakukan paling lambat tanggal 30 Mei 2024 melalui platform ini.</p>
+                    </div>
+                </div>
+
+                <!-- Jadwal Hari Ini -->
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-calendar text-purple-600 mr-2"></i>
+                        Jadwal Hari Ini
+                    </h3>
+                    <div class="bg-white rounded-15 card-shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Bahasa Indonesia</p>
+                                    <p class="text-sm text-gray-600">Ruang: Kelas XII-A</p>
+                                </div>
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">09:00</span>
+                            </div>
+                        </div>
+                        <div class="p-4 border-b border-gray-200 hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Matematika</p>
+                                    <p class="text-sm text-gray-600">Ruang: Lab Komputer</p>
+                                </div>
+                                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-semibold">11:00</span>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-semibold text-gray-800">Bahasa Inggris</p>
+                                    <p class="text-sm text-gray-600">Ruang: Kelas XII-A</p>
+                                </div>
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">13:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATERI BELAJAR PAGE -->
+        <div id="materi" class="page-content">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 pt-8">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-3xl font-bold">Materi Belajar</h1>
+                    <p class="text-blue-100">Akses materi pembelajaran untuk semua mata pelajaran</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto p-4">
+                <!-- Search -->
+                <div class="mt-6 mb-6">
+                    <div class="relative">
+                        <input type="text" id="materiSearch" placeholder="Cari materi..." class="input-field w-full pl-10 pr-4 py-3">
+                        <i class="fas fa-search absolute left-3 top-4 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button class="filter-btn active px-4 py-2 rounded-full bg-blue-600 text-white font-semibold transition" data-filter="all">Semua</button>
+                    <button class="filter-btn px-4 py-2 rounded-full bg-white text-gray-700 font-semibold transition" data-filter="english">Bahasa Inggris</button>
+                    <button class="filter-btn px-4 py-2 rounded-full bg-white text-gray-700 font-semibold transition" data-filter="indonesian">Bahasa Indonesia</button>
+                    <button class="filter-btn px-4 py-2 rounded-full bg-white text-gray-700 font-semibold transition" data-filter="ips">IPS</button>
+                </div>
+
+                <!-- Materials Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Bahasa Inggris 1 -->
+                    <div class="material-card materi-item" data-category="english">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 h-32 flex items-center justify-center relative">
+                            <i class="fas fa-language subject-icon text-white"></i>
+                            <span class="absolute top-3 right-3 bg-white text-blue-600 px-3 py-1 rounded-full text-xs font-bold">NEW</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Present Tense</h3>
+                            <p class="text-gray-600 text-sm mb-4">Pembelajaran tentang penggunaan Present Tense dalam Bahasa Inggris dengan contoh dan latihan soal.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-blue-100 text-blue-600 px-3 py-1 rounded-full font-semibold">5 Video</span>
+                                <button class="text-blue-600 font-semibold text-sm hover:text-blue-800 transition flex items-center">
+                                    Buka <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bahasa Inggris 2 -->
+                    <div class="material-card materi-item" data-category="english">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 h-32 flex items-center justify-center relative">
+                            <i class="fas fa-language subject-icon text-white"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Past Tense</h3>
+                            <p class="text-gray-600 text-sm mb-4">Memahami penggunaan Past Tense dalam berbagai konteks percakapan dan tulisan.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-blue-100 text-blue-600 px-3 py-1 rounded-full font-semibold">8 Video</span>
+                                <button class="text-blue-600 font-semibold text-sm hover:text-blue-800 transition flex items-center">
+                                    Buka <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bahasa Indonesia 1 -->
+                    <div class="material-card materi-item" data-category="indonesian">
+                        <div class="bg-gradient-to-br from-red-500 to-red-600 h-32 flex items-center justify-center relative">
+                            <i class="fas fa-book subject-icon text-white"></i>
+                            <span class="absolute top-3 right-3 bg-white text-red-600 px-3 py-1 rounded-full text-xs font-bold">HOT</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Puisi dan Sastra</h3>
+                            <p class="text-gray-600 text-sm mb-4">Mempelajari jenis-jenis puisi Indonesia dan analisis karya sastra klasik dan modern.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">6 Video</span>
+                                <button class="text-red-600 font-semibold text-sm hover:text-red-800 transition flex items-center">
+                                    Buka <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bahasa Indonesia 2 -->
+                    <div class="material-card materi-item" data-category="indonesian">
+                        <div class="bg-gradient-to-br from-red-500 to-red-600 h-32 flex items-center justify-center">
+                            <i class="fas fa-book subject-icon text-white"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Tata Bahasa Indonesia</h3>
+                            <p class="text-gray-600 text-sm mb-4">Mendalami aturan tata bahasa Indonesia, kalimat efektif, dan penggunaan ejaan yang benar.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">7 Video</span>
+                                <button class="text-red-600 font-semibold text-sm hover:text-red-800 transition flex items-center">
+                                    Buka <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IPS 1 -->
+                    <div class="material-card materi-item" data-category="ips">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 h-32 flex items-center justify-center">
+                            <i class="fas fa-globe subject-icon text-white"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Geografi Asia Tenggara</h3>
+                            <p class="text-gray-600 text-sm mb-4">Pelajari kondisi geografis, iklim, dan sumber daya alam Asia Tenggara secara mendalam.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-green-100 text-green-600 px-3 py-1 rounded-full font-semibold">9 Video</span>
+                                <button class="text-green-600 font-semibold text-sm hover:text-green-800 transition flex items-center">
+                                    Buka <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IPS 2 -->
+                    <div class="material-card materi-item" data-category="ips">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 h-32 flex items-center justify-center relative">
+                            <i class="fas fa-globe subject-icon text-white"></i>
+                            <span class="absolute top-3 right-3 bg-white text-green-600 px-3 py-1 rounded-full text-xs font-bold">NEW</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Sejarah Indonesia Modern</h3>
+                            <p class="text-gray-600 text-sm mb-4">Memahami perkembangan sejarah Indonesia dari era kemerdekaan hingga era kontemporer.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-green-100 text-green-600 px-3 py-1 rounded-full font-semibold">10 Video</span>
+                                <button class="text-green-600 font-semibold text-sm hover:text-green-800 transition flex items-center">
+                                    Buka <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TUGAS PAGE -->
+        <div id="tugas" class="page-content">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 pt-8">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-3xl font-bold">Tugas</h1>
+                    <p class="text-blue-100">Kelola tugas individu dan kelompok Anda</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto p-4">
+                <!-- Filter -->
+                <div class="flex gap-2 mt-6 mb-6 flex-wrap">
+                    <button class="task-filter active px-4 py-2 rounded-full bg-blue-600 text-white font-semibold transition" data-task-filter="all">Semua</button>
+                    <button class="task-filter px-4 py-2 rounded-full bg-white text-gray-700 font-semibold transition" data-task-filter="individual">Individu</button>
+                    <button class="task-filter px-4 py-2 rounded-full bg-white text-gray-700 font-semibold transition" data-task-filter="group">Kelompok</button>
+                    <button class="task-filter px-4 py-2 rounded-full bg-white text-gray-700 font-semibold transition" data-task-filter="pending">Pending</button>
+                </div>
+
+                <!-- Tugas List -->
+                <div class="space-y-4">
+                    <!-- Tugas 1 - Individu - Pending -->
+                    <div class="task-item bg-white rounded-15 card-shadow p-6 hover:shadow-lg transition" data-task-type="individual" data-task-status="pending">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start gap-4 flex-1">
+                                <div class="bg-blue-100 p-3 rounded-10 h-fit">
+                                    <i class="fas fa-user text-blue-600 text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-lg text-gray-800">Essay Bahasa Inggris</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Tulis esai tentang "Technology in Our Daily Life" dengan minimal 500 kata</p>
+                                    <div class="flex gap-2 flex-wrap">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-3 py-1 rounded-full font-semibold">Individu</span>
+                                        <span class="task-status-pending text-xs px-3 py-1 rounded-full font-semibold">Belum Dikerjakan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Deadline</p>
+                                    <p class="font-semibold text-gray-800 flex items-center gap-2">
+                                        <i class="fas fa-calendar text-orange-500"></i>
+                                        12 Mei 2024
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Mata Pelajaran</p>
+                                    <p class="font-semibold text-gray-800">Bahasa Inggris</p>
+                                </div>
+                            </div>
+                            <button class="btn-task-detail w-full py-2 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-10 font-semibold hover:shadow-lg transition">
+                                Buka Tugas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tugas 2 - Kelompok - Pending -->
+                    <div class="task-item bg-white rounded-15 card-shadow p-6 hover:shadow-lg transition" data-task-type="group" data-task-status="pending">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start gap-4 flex-1">
+                                <div class="bg-purple-100 p-3 rounded-10 h-fit">
+                                    <i class="fas fa-users text-purple-600 text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-lg text-gray-800">Proyek Penelitian IPS</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Kelompok 4: Lakukan riset tentang "Dampak Globalisasi terhadap Budaya Lokal"</p>
+                                    <div class="flex gap-2 flex-wrap">
+                                        <span class="text-xs bg-purple-100 text-purple-600 px-3 py-1 rounded-full font-semibold">Kelompok (4 orang)</span>
+                                        <span class="task-status-pending text-xs px-3 py-1 rounded-full font-semibold">Belum Dikerjakan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Deadline</p>
+                                    <p class="font-semibold text-gray-800 flex items-center gap-2">
+                                        <i class="fas fa-calendar text-orange-500"></i>
+                                        18 Mei 2024
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Mata Pelajaran</p>
+                                    <p class="font-semibold text-gray-800">IPS</p>
+                                </div>
+                            </div>
+                            <button class="btn-task-detail w-full py-2 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-10 font-semibold hover:shadow-lg transition">
+                                Buka Tugas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tugas 3 - Individu - Done -->
+                    <div class="task-item bg-white rounded-15 card-shadow p-6 hover:shadow-lg transition opacity-75" data-task-type="individual" data-task-status="done">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start gap-4 flex-1">
+                                <div class="bg-green-100 p-3 rounded-10 h-fit">
+                                    <i class="fas fa-user text-green-600 text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-lg text-gray-800">Soal Latihan Matematika</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Kerjakan 20 soal pilihan ganda dan 5 soal essay tentang Integral</p>
+                                    <div class="flex gap-2 flex-wrap">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-3 py-1 rounded-full font-semibold">Individu</span>
+                                        <span class="task-status-done text-xs px-3 py-1 rounded-full font-semibold">Sudah Dikerjakan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Deadline</p>
+                                    <p class="font-semibold text-gray-800 flex items-center gap-2">
+                                        <i class="fas fa-calendar text-green-500"></i>
+                                        08 Mei 2024
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Mata Pelajaran</p>
+                                    <p class="font-semibold text-gray-800">Matematika</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Nilai</p>
+                                    <p class="font-semibold text-green-600 text-lg">85/100</p>
+                                </div>
+                            </div>
+                            <button class="w-full py-2 px-4 bg-green-100 text-green-600 rounded-10 font-semibold hover:bg-green-200 transition">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tugas 4 - Kelompok - Done -->
+                    <div class="task-item bg-white rounded-15 card-shadow p-6 hover:shadow-lg transition opacity-75" data-task-type="group" data-task-status="done">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start gap-4 flex-1">
+                                <div class="bg-green-100 p-3 rounded-10 h-fit">
+                                    <i class="fas fa-users text-green-600 text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-lg text-gray-800">Presentasi Bahasa Indonesia</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Presentasi tentang "Karya Sastra Indonesia Kontemporer" (15 menit)</p>
+                                    <div class="flex gap-2 flex-wrap">
+                                        <span class="text-xs bg-purple-100 text-purple-600 px-3 py-1 rounded-full font-semibold">Kelompok (3 orang)</span>
+                                        <span class="task-status-done text-xs px-3 py-1 rounded-full font-semibold">Sudah Dikerjakan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Deadline</p>
+                                    <p class="font-semibold text-gray-800 flex items-center gap-2">
+                                        <i class="fas fa-calendar text-green-500"></i>
+                                        05 Mei 2024
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Mata Pelajaran</p>
+                                    <p class="font-semibold text-gray-800">Bahasa Indonesia</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">Nilai</p>
+                                    <p class="font-semibold text-green-600 text-lg">90/100</p>
+                                </div>
+                            </div>
+                            <button class="w-full py-2 px-4 bg-green-100 text-green-600 rounded-10 font-semibold hover:bg-green-200 transition">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Detail Modal -->
+            <div id="taskModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-end z-50">
+                <div class="bg-white w-full rounded-t-3xl max-h-[90vh] overflow-y-auto">
+                    <div class="sticky top-0 bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 flex justify-between items-center">
+                        <h2 class="text-2xl font-bold" id="modalTitle">Detail Tugas</h2>
+                        <button id="closeModal" class="text-white text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h3 class="font-bold text-xl text-gray-800 mb-3" id="modalTaskTitle">Task Title</h3>
+                            <p class="text-gray-700 mb-4" id="modalTaskDesc">Task description</p>
+                            <div id="modalTaskMeta"></div>
+                        </div>
+
+                        <div class="border-t pt-6">
+                            <h4 class="font-bold text-lg text-gray-800 mb-4">Pengumpulan Tugas</h4>
+                            <div class="file-upload" id="fileUploadArea">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="font-semibold text-gray-700">Drag file ke sini atau klik untuk browse</p>
+                                <p class="text-sm text-gray-500">Maksimal 25MB (PDF, DOC, DOCX, ZIP)</p>
+                                <input type="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx,.zip">
+                            </div>
+
+                            <div id="uploadedFiles" class="mt-4 space-y-2"></div>
+
+                            <button id="submitTaskBtn" class="w-full mt-6 py-3 px-4 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-10 font-bold hover:shadow-lg transition">
+                                Kirim Tugas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AKUN PAGE -->
+        <div id="akun" class="page-content">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 pt-8">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-3xl font-bold">Akun</h1>
+                    <p class="text-blue-100">Kelola pengaturan akun Anda</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto p-4">
+                <!-- Profile Section -->
+                <div class="bg-white rounded-15 card-shadow p-6 mt-6 mb-6">
+                    <div class="text-center mb-6">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 text-white flex items-center justify-center text-4xl font-bold mx-auto mb-4">
+                            AN
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-800">Ahmad Nur Fauzi</h2>
+                        <p class="text-gray-600">Kelas XII-A (IPA 1)</p>
+                        <p class="text-sm text-gray-500 mt-2">2024001</p>
+                    </div>
+
+                    <div class="border-t pt-6 space-y-4">
+                        <div>
+                            <label class="text-xs text-gray-600 font-semibold">Email</label>
+                            <p class="text-gray-800 font-medium">ahmad.fauzi@smaciptamulya.sch.id</p>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-600 font-semibold">No. Telepon</label>
+                            <p class="text-gray-800 font-medium">+62 812 3456 7890</p>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-600 font-semibold">Alamat</label>
+                            <p class="text-gray-800 font-medium">Jl. Ahmad Yani No. 45, Jakarta Timur</p>
+                        </div>
+                        <button class="w-full py-2 px-4 border-2 border-blue-600 text-blue-600 rounded-10 font-semibold hover:bg-blue-50 transition mt-4">
+                            <i class="fas fa-edit mr-2"></i>
+                            Edit Profil
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="bg-white rounded-15 card-shadow overflow-hidden mb-6">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">
+                            <i class="fas fa-cog text-gray-600 mr-2"></i>
+                            Pengaturan
+                        </h3>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">Notifikasi Email</p>
+                            <p class="text-sm text-gray-600">Terima notifikasi tentang tugas dan pengumuman</p>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">Notifikasi Push</p>
+                            <p class="text-sm text-gray-600">Terima notifikasi push di perangkat Anda</p>
+                        </div>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">Mode Gelap</p>
+                            <p class="text-sm text-gray-600">Gunakan mode gelap untuk mengurangi ketegangan mata</p>
+                        </div>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">Bahasa</p>
+                            <p class="text-sm text-gray-600">Pilih bahasa yang Anda inginkan</p>
+                        </div>
+                        <select class="input-field border-blue-600 bg-white">
+                            <option>Indonesia</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="bg-white rounded-15 card-shadow overflow-hidden mb-6">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">
+                            <i class="fas fa-lock text-gray-600 mr-2"></i>
+                            Keamanan
+                        </h3>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <button class="w-full py-3 px-4 border-2 border-gray-300 text-gray-700 rounded-10 font-semibold hover:border-blue-600 hover:text-blue-600 transition">
+                            <i class="fas fa-key mr-2"></i>
+                            Ubah Password
+                        </button>
+                        <button class="w-full py-3 px-4 border-2 border-gray-300 text-gray-700 rounded-10 font-semibold hover:border-blue-600 hover:text-blue-600 transition">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            Verifikasi Dua Faktor
+                        </button>
+                        <button class="w-full py-3 px-4 border-2 border-gray-300 text-gray-700 rounded-10 font-semibold hover:border-blue-600 hover:text-blue-600 transition">
+                            <i class="fas fa-history mr-2"></i>
+                            Aktivitas Login
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="bg-white rounded-15 card-shadow overflow-hidden border-l-4 border-red-500">
+                    <div class="px-6 py-4 bg-red-50 border-b border-red-200">
+                        <h3 class="font-bold text-lg text-red-700">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Zona Bahaya
+                        </h3>
+                    </div>
+
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">Jika Anda menghapus akun, semua data pribadi Anda akan dihapus secara permanen dan tidak dapat dipulihkan.</p>
+                        <button id="deleteAccountBtn" class="w-full py-3 px-4 bg-red-500 text-white rounded-10 font-semibold hover:bg-red-600 transition">
+                            <i class="fas fa-trash mr-2"></i>
+                            Hapus Akun
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Logout -->
+                <button class="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-15 font-bold hover:shadow-lg transition mt-6 mb-4">
+                    <i class="fas fa-sign-out-alt mr-2"></i>
+                    Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 card-shadow z-40">
+        <div class="max-w-4xl mx-auto flex justify-around items-center h-20 px-4">
+            <button class="nav-item active" onclick="showPage('beranda')">
+                <div class="flex flex-col items-center justify-center h-20">
+                    <i class="fas fa-home text-2xl mb-1"></i>
+                    <span class="text-xs font-semibold">Beranda</span>
+                </div>
+            </button>
+            <button class="nav-item" onclick="showPage('materi')">
+                <div class="flex flex-col items-center justify-center h-20">
+                    <i class="fas fa-book text-2xl mb-1"></i>
+                    <span class="text-xs font-semibold">Materi</span>
+                </div>
+            </button>
+            <button class="nav-item" onclick="showPage('tugas')">
+                <div class="flex flex-col items-center justify-center h-20 relative">
+                    <i class="fas fa-tasks text-2xl mb-1"></i>
+                    <span class="absolute -top-1 -right-1 bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold notification-badge">5</span>
+                    <span class="text-xs font-semibold">Tugas</span>
+                </div>
+            </button>
+            <button class="nav-item" onclick="showPage('akun')">
+                <div class="flex flex-col items-center justify-center h-20">
+                    <i class="fas fa-user-circle text-2xl mb-1"></i>
+                    <span class="text-xs font-semibold">Akun</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-15 card-shadow max-w-sm w-full p-6">
+            <div class="text-center mb-4">
+                <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Hapus Akun?</h3>
+                <p class="text-gray-600 text-sm">Tindakan ini tidak dapat dibatalkan. Semua data Anda akan dihapus secara permanen.</p>
+            </div>
+
+            <div class="flex gap-3">
+                <button id="cancelDeleteBtn" class="flex-1 py-2 px-4 border-2 border-gray-300 text-gray-700 rounded-10 font-semibold hover:border-gray-400 transition">
+                    Batal
+                </button>
+                <button id="confirmDeleteBtn" class="flex-1 py-2 px-4 bg-red-500 text-white rounded-10 font-semibold hover:bg-red-600 transition">
+                    Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Add active class to clicked nav item
+            event.target.closest('.nav-item').classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Material Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-blue-600', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-700');
+                });
+                this.classList.remove('bg-white', 'text-gray-700');
+                this.classList.add('active', 'bg-blue-600', 'text-white');
+
+                // Filter materials
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.materi-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Task Filter
+        document.querySelectorAll('.task-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                document.querySelectorAll('.task-filter').forEach(b => {
+                    b.classList.remove('active', 'bg-blue-600', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-700');
+                });
+                this.classList.remove('bg-white', 'text-gray-700');
+                this.classList.add('active', 'bg-blue-600', 'text-white');
+
+                // Filter tasks
+                const filter = this.dataset.taskFilter;
+                document.querySelectorAll('.task-item').forEach(item => {
+                    let show = false;
+                    if (filter === 'all') {
+                        show = true;
+                    } else if (filter === 'pending' && item.dataset.taskStatus === 'pending') {
+                        show = true;
+                    } else if (filter === item.dataset.taskType) {
+                        show = true;
+                    }
+                    item.style.display = show ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Task Modal
+        const taskModal = document.getElementById('taskModal');
+        const closeModal = document.getElementById('closeModal');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        document.querySelectorAll('.btn-task-detail').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const taskCard = this.closest('.task-item');
+                const taskTitle = taskCard.querySelector('h3').textContent;
+                const taskDesc = taskCard.querySelector('p').textContent;
+
+                document.getElementById('modalTaskTitle').textContent = taskTitle;
+                document.getElementById('modalTaskDesc').textContent = taskDesc;
+                document.getElementById('modalTitle').textContent = taskTitle;
+
+                // Get metadata
+                const deadline = taskCard.querySelector('.fa-calendar').closest('p').textContent;
+                const subject = taskCard.querySelectorAll('p')[taskCard.querySelectorAll('p').length - 2].textContent;
+
+                let metaHTML = `
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-xs text-gray-600 mb-1">Deadline</p>
+                            <p class="font-semibold text-gray-800">${deadline}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600 mb-1">Mata Pelajaran</p>
+                            <p class="font-semibold text-gray-800">${subject.replace('Mata Pelajaran', '').trim()}</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('modalTaskMeta').innerHTML = metaHTML;
+
+                taskModal.classList.remove('hidden');
+            });
+        });
+
+        closeModal.addEventListener('click', function() {
+            taskModal.classList.add('hidden');
+            document.getElementById('uploadedFiles').innerHTML = '';
+            fileInput.value = '';
+        });
+
+        // File Upload
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.backgroundColor = '#f3f4f6';
+            fileUploadArea.style.borderColor = '#667eea';
+        });
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.style.backgroundColor = 'transparent';
+            fileUploadArea.style.borderColor = '#667eea';
+        });
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileInput.files = e.dataTransfer.files;
+            handleFileUpload();
+        });
+
+        fileInput.addEventListener('change', handleFileUpload);
+
+        function handleFileUpload() {
+            const uploadedFilesDiv = document.getElementById('uploadedFiles');
+            uploadedFilesDiv.innerHTML = '';
+
+            Array.from(fileInput.files).forEach(file => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'flex items-center justify-between bg-gray-50 p-4 rounded-10';
+                fileItem.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-file-pdf text-red-500 text-xl"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">${file.name}</p>
+                            <p class="text-xs text-gray-600">${(file.size / 1024).toFixed(2)} KB</p>
+                        </div>
+                    </div>
+                    <button class="text-red-500 hover:text-red-700 transition" onclick="removeFile(this)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                uploadedFilesDiv.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(btn) {
+            btn.closest('div').remove();
+            fileInput.value = '';
+        }
+
+        document.getElementById('submitTaskBtn').addEventListener('click', function() {
+            if (fileInput.files.length > 0) {
+                alert('Tugas berhasil dikirim! Terima kasih telah mengumpulkan tugas tepat waktu.');
+                taskModal.classList.add('hidden');
+                document.getElementById('uploadedFiles').innerHTML = '';
+                fileInput.value = '';
+            } else {
+                alert('Silakan pilih file terlebih dahulu');
+            }
+        });
+
+        // Delete Account
+        const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+        const deleteModal = document.getElementById('deleteModal');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        deleteAccountBtn.addEventListener('click', () => {
+            deleteModal.classList.remove('hidden');
+        });
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            deleteModal.classList.add('hidden');
+        });
+
+        confirmDeleteBtn.addEventListener('click', () => {
+            alert('Akun Anda telah dihapus. Terima kasih telah menggunakan E-Learning SMA 1 CIPTA MULYA.');
+            deleteModal.classList.add('hidden');
+        });
+
+        // Toggle Switch
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Search Materi
+        document.getElementById('materiSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.materi-item').forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const desc = item.querySelector('p').textContent.toLowerCase();
+                if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
